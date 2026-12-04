@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credencial CETis</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8eef5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #123b65;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            max-width: 350px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 7px;
+        }
+
+        button {
+            background: #123b65;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #credencial {
+            display: none;
+            background: white;
+            border: 3px solid #123b65;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        #credencial h2 {
+            color: #123b65;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Credencial Escolar CETis</h1>
+
+    <form id="formulario">
+        <h2>Captura tus datos</h2>
+
+        <input type="text" id="nombre"
+        placeholder="Nombre completo" required>
+
+        <input type="text" id="especialidad"
+        placeholder="Especialidad" required>
+
+        <input type="text" id="grupo"
+        placeholder="Grupo" required>
+
+        <input type="text" id="numero"
+        placeholder="Número de control" required>
+
+        <input type="text" id="plantel"
+        placeholder="Número de CETis" required>
+
+        <input type="text" id="turno"
+        placeholder="Turno" required>
+
+        <button type="submit">Generar credencial</button>
+    </form>
+
+    <div id="credencial">
+        <h2>CETis</h2>
+        <h3>IDENTIFICACIÓN ESCOLAR</h3>
+
+        <p><b>Nombre:</b> <span id="rNombre"></span></p>
+        <p><b>Especialidad:</b> <span id="rEspecialidad"></span></p>
+        <p><b>Grupo:</b> <span id="rGrupo"></span></p>
+        <p><b>No. Control:</b> <span id="rNumero"></span></p>
+        <p><b>Plantel:</b> <span id="rPlantel"></span></p>
+        <p><b>Turno:</b> <span id="rTurno"></span></p>
+
+        <h3>ALUMNO</h3>
+    </div>
+
+    <script>
+        document.getElementById("formulario")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("rNombre").textContent =
+            document.getElementById("nombre").value;
+
+            document.getElementById("rEspecialidad").textContent =
+            document.getElementById("especialidad").value;
+
+            document.getElementById("rGrupo").textContent =
+            document.getElementById("grupo").value;
+
+            document.getElementById("rNumero").textContent =
+            document.getElementById("numero").value;
+
+            document.getElementById("rPlantel").textContent =
+            document.getElementById("plantel").value;
+
+            document.getElementById("rTurno").textContent =
+            document.getElementById("turno").value;
+
+            document.getElementById("credencial").style.display = "block";
+        });
+    </script>
+
+</body>
+</html>
